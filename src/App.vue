@@ -1,47 +1,48 @@
-<script setup>
-import HelloWorld from './components/HelloWorld.vue'
-import TheWelcome from './components/TheWelcome.vue'
-</script>
-
 <template>
-  <header>
-    <img alt="Vue logo" class="logo" src="./assets/logo.svg" width="125" height="125" />
+  <div class="app">
+    <!-- Header en la parte superior -->
+    <Header />
 
-    <div class="wrapper">
-      <HelloWorld msg="You did it!" />
+    <!-- Contenedor principal con SideBar y TaskList -->
+    <div class="main-container">
+      <!-- SideBar en el lado izquierdo -->
+      <SideBar />
+
+      <!-- TaskList en la parte central -->
+      <TaskList />
     </div>
-  </header>
 
-  <main>
-    <TheWelcome />
-  </main>
+    <!-- Footer en la parte inferior -->
+    <Footer />
+  </div>
 </template>
 
+<script>
+import Header from './components/Header.vue'
+import SideBar from './components/SideBar.vue'
+import TaskList from './components/TaskList.vue'
+import Footer from './components/Footer.vue'
+
+export default {
+  name: 'App',
+  components: {
+    Header,
+    SideBar,
+    TaskList,
+    Footer
+  }
+}
+</script>
+
 <style scoped>
-header {
-  line-height: 1.5;
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
-.logo {
-  display: block;
-  margin: 0 auto 2rem;
-}
-
-@media (min-width: 1024px) {
-  header {
-    display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
-  }
-
-  .logo {
-    margin: 0 2rem 0 0;
-  }
-
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
-  }
+.main-container {
+  display: flex;
+  flex: 1;
 }
 </style>
